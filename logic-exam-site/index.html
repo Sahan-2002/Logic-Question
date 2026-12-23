@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="si">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142b4a">
+  <meta name="description" content="2027 උසස් පෙළ තර්ක ශාස්ත්‍රය හා විද්‍යාත්මක ක්‍රමය I මාර්ගගත විභාග පද්ධතිය">
+  <title>මාර්ගගත විභාග පද්ධතිය | 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" id="brandHome" aria-label="මුල් පිටුවට යන්න">
+    <span class="brandmark">වි</span>
+    <span class="brandcopy"><strong>මාර්ගගත විභාග පද්ධතිය</strong><span>තර්ක ශාස්ත්‍රය හා විද්‍යාත්මක ක්‍රමය I · 2027</span></span>
+  </a>
+  <div class="top-actions">
+    <span class="live-indicator"><i></i> 2027 විභාග පද්ධතිය</span>
+    <button id="homeBtn" class="header-home hidden" type="button">මුල් පිටුව</button>
+  </div>
+</header>
+
+<main class="shell">
+  <section id="setupNotice" class="notice hidden" role="status"></section>
+
+  <!-- Single-page portal selector -->
+  <section id="portalHome" class="portal-home">
+    <div class="hero-copy">
+      <span class="eyebrow">අ.පො.ස. උසස් පෙළ · 2027</span>
+      <h1>විභාග පද්ධතියට සාදරයෙන් පිළිගනිමු</h1>
+      <p class="lead">ඔබගේ කාර්යය අනුව පහත පද්ධතියක් තෝරාගන්න.</p>
+    </div>
+    <div class="portal-cards">
+      <button class="portal-card student-choice" id="openStudentBtn" type="button">
+        <span class="portal-icon" aria-hidden="true">✎</span>
+        <span class="portal-card-copy"><strong>ශිෂ්‍ය විභාගය</strong><small>විභාගයට පිවිසී ප්‍රශ්න 50ට පිළිතුරු සපයන්න.</small></span>
+        <span class="portal-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="portal-card teacher-choice" id="openTeacherBtn" type="button">
+        <span class="portal-icon" aria-hidden="true">▦</span>
+        <span class="portal-card-copy"><strong>ගුරු පාලක පුවරුව</strong><small>ශිෂ්‍ය ප්‍රතිඵල, ශ්‍රේණිගත කිරීම් සහ වාර්තා බලන්න.</small></span>
+        <span class="portal-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+    <div class="home-exam-info">
+      <div><span>ප්‍රශ්න</span><strong>50</strong></div>
+      <div><span>කාලය</span><strong>පැය 2</strong></div>
+      <div><span>මුළු ලකුණු</span><strong>100</strong></div>
+      <div><span>නිවැරදි පිළිතුරකට</span><strong>ලකුණු 2</strong></div>
+    </div>
+  </section>
+
+  <!-- Student area; the existing exam engine and its IDs are retained -->
+  <section id="studentArea" class="hidden">
+    <div id="registerView" class="panel register-panel">
+      <div class="eyebrow">ශිෂ්‍ය විභාග ප්‍රවේශය</div>
+      <h1>විභාගයට සාදරයෙන් පිළිගනිමු</h1>
+      <p class="lead">විභාගය ආරම්භ කිරීමට පෙර ඔබගේ තොරතුරු නිවැරදිව ඇතුළත් කරන්න.</p>
+      <div class="exam-summary">
+        <div><span>ප්‍රශ්න</span><strong>50</strong></div><div><span>කාලය</span><strong>පැය 2</strong></div><div><span>මුළු ලකුණු</span><strong>100</strong></div><div><span>එක් නිවැරදි පිළිතුරකට</span><strong>ලකුණු 2</strong></div>
+      </div>
+      <form id="registerForm" class="form-grid">
+        <label class="full">සම්පූර්ණ නම<input id="studentName" name="studentName" required maxlength="120" autocomplete="name" placeholder="ඔබගේ සම්පූර්ණ නම"></label>
+        <label class="full">විභාග ප්‍රවේශ කේතය<input id="accessCode" name="accessCode" required type="password" autocomplete="off" placeholder="ගුරුවරයා ලබාදුන් කේතය"></label>
+        <div class="full instructions"><strong>උපදෙස්</strong><ul><li>සියලු ප්‍රශ්න 50ටම පිළිතුරු සැපයිය හැකිය.</li><li>එක් ප්‍රශ්නයකට එක් පිළිතුරක් පමණක් තෝරන්න.</li><li>නිවැරදි පිළිතුරකට ලකුණු 2ක් හිමි වේ. වැරදි හෝ පිළිතුරු නොදුන් ප්‍රශ්න සඳහා ලකුණු නොලැබේ.</li><li>කාලය අවසන් වූ විට පිළිතුරු ස්වයංක්‍රීයව භාරදෙනු ලැබේ.</li></ul></div>
+        <button class="primary full" type="submit" id="startBtn">විභාගය ආරම්භ කරන්න <span>→</span></button>
+      </form>
+      <p class="fineprint">ඉදිරියට යාමෙන් ඔබ විභාග උපදෙස් පිළිපැදීමට එකඟ වේ.</p>
+    </div>
+
+    <section id="examView" class="hidden">
+      <div class="exam-head"><div><div class="eyebrow">විභාගය ක්‍රියාත්මකයි</div><h1>තර්ක ශාස්ත්‍රය හා විද්‍යාත්මක ක්‍රමය I</h1><p id="studentLabel" class="muted"></p></div><div class="timer-card"><span>ඉතිරි කාලය</span><strong id="timer">02:00:00</strong></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span id="progressText">පිළිතුරු දී ඇති ප්‍රශ්න 0 / 50</span><span id="progressPct">0%</span></div><div class="progress"><i id="progressBar"></i></div></div>
+      <div class="exam-layout">
+        <section class="panel question-panel"><div class="question-top"><span id="questionNumber" class="q-number">ප්‍රශ්නය 01</span><span class="mark-pill">ලකුණු 2</span></div><div id="questionText" class="question-text"></div><div id="options" class="options"></div><div id="paperHint" class="paper-hint hidden"></div><div class="question-actions"><button id="prevBtn" class="secondary" type="button">← පෙර ප්‍රශ්නය</button><button id="clearBtn" class="text-btn" type="button">පිළිතුර ඉවත් කරන්න</button><button id="nextBtn" class="primary" type="button">ඊළඟ ප්‍රශ්නය →</button></div></section>
+        <aside class="panel navigator"><div class="nav-title"><strong>ප්‍රශ්න පත්‍රය</strong><span id="navCount">0 / 50</span></div><div id="questionGrid" class="question-grid"></div><div class="legend"><span><i class="legend-done"></i> පිළිතුරු දී ඇත</span><span><i class="legend-current"></i> දැනට පවතින</span><span><i class="legend-empty"></i> පිළිතුරු නැත</span></div><button id="submitBtn" class="submit-btn" type="button">විභාගය අවසන් කර භාරදෙන්න</button></aside>
+      </div>
+    </section>
+
+    <section id="resultView" class="panel result-panel hidden"><div class="success-icon">✓</div><div class="eyebrow">පිළිතුරු සාර්ථකව භාරදී ඇත</div><h1>විභාගය අවසන්</h1><p id="resultStudent" class="lead"></p><div class="score-card"><span>ඔබගේ ලකුණු</span><strong id="scoreValue">—</strong><small>/ 100</small></div><div class="result-stats"><div><strong id="correctCount">0</strong><span>නිවැරදි</span></div><div><strong id="wrongCount">0</strong><span>වැරදි</span></div><div><strong id="blankCount">0</strong><span>පිළිතුරු නොදුන්</span></div></div><p class="muted">ඔබගේ ප්‍රතිඵල ගුරුවරයාගේ පද්ධතියට සුරක්ෂිතව යවා ඇත.</p><button id="studentHomeAfterResult" class="secondary" type="button">මුල් පිටුවට යන්න</button></section>
+  </section>
+
+  <!-- Teacher area on the same page -->
+  <section id="teacherArea" class="hidden">
+    <section id="adminLogin" class="panel register-panel admin-login">
+      <div class="eyebrow">ආරක්ෂිත ගුරු පිවිසුම</div>
+      <h1>ගුරු පාලක පුවරුව</h1>
+      <p class="lead">විභාග ප්‍රතිඵල බැලීමට ගුරුවරයාට ලබාදුන් රහස්‍ය කේතය ඇතුළත් කරන්න.</p>
+      <form id="adminForm" class="form-grid">
+        <label class="full">ගුරු ප්‍රවේශ කේතය<input id="adminCode" type="password" required autocomplete="current-password" placeholder="රහස්‍ය ගුරු කේතය"></label>
+        <button class="primary full" id="adminLoginBtn" type="submit">පාලක පුවරුව විවෘත කරන්න</button>
+      </form>
+      <div id="adminError" class="notice hidden" role="alert"></div>
+    </section>
+
+    <section id="adminDashboard" class="admin-dashboard hidden">
+      <div class="dashboard-heading"><div><div class="eyebrow">විභාග කළමනාකරණය</div><h1>ශිෂ්‍ය ප්‍රතිඵල පාලක පුවරුව</h1><p id="dashboardUpdated" class="muted">ප්‍රතිඵල පූරණය වෙමින්...</p></div><div class="dashboard-actions"><button id="refreshResultsBtn" class="secondary" type="button">↻ යාවත්කාලීන කරන්න</button><button id="exportCsvBtn" class="primary" type="button">CSV බාගත කරන්න ↓</button><button id="adminLogoutBtn" class="secondary" type="button">ඉවත් වන්න</button></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>විභාගයට පෙනී සිටි සිසුන්</span><strong id="statStudents">0</strong><small>භාරදුන් ප්‍රතිඵල</small></article>
+        <article class="stat-card"><span>සාමාන්‍ය ලකුණු</span><strong id="statAverage">0</strong><small>ලකුණු 100න්</small></article>
+        <article class="stat-card"><span>ඉහළම ලකුණු</span><strong id="statHighest">0</strong><small>හොඳම ප්‍රතිඵලය</small></article>
+        <article class="stat-card"><span>අඩුම ලකුණු</span><strong id="statLowest">0</strong><small>අවම ප්‍රතිඵලය</small></article>
+      </div>
+      <section class="panel results-panel">
+        <div class="results-toolbar"><div><h2>ශ්‍රේණිගත කිරීම් සහ ප්‍රතිඵල</h2><p id="visibleCount" class="muted">ප්‍රතිඵල 0</p></div><div class="filters"><label class="search-box"><span aria-hidden="true">⌕</span><input id="studentSearch" type="search" placeholder="ශිෂ්‍ය නම සොයන්න..." aria-label="ශිෂ්‍ය නම සොයන්න"></label><select id="sortResults" aria-label="ප්‍රතිඵල අනුපිළිවෙළ"><option value="rank">ලකුණු අනුව (ඉහළ සිට)</option><option value="low">ලකුණු අනුව (අඩු සිට)</option><option value="recent">අලුත්ම භාරදීම්</option><option value="name">නම අනුව</option></select></div></div>
+        <div id="resultsEmpty" class="empty-state hidden">තවමත් විභාග ප්‍රතිඵල නොමැත.</div>
+        <div id="desktopTableWrap" class="desktop-table-wrap"><table class="results-table"><thead><tr><th>ස්ථානය</th><th>ශිෂ්‍යයාගේ නම</th><th>ලකුණු</th><th>නිවැරදි</th><th>වැරදි</th><th>පිළිතුරු නැත</th><th>භාරදුන් වේලාව</th><th>තත්ත්වය</th></tr></thead><tbody id="resultsTableBody"></tbody></table></div>
+        <div id="mobileResults" class="mobile-results"></div>
+      </section>
+      <p class="dashboard-footnote">මෙම පාලක පුවරුවේ ප්‍රතිඵල Supabase වෙතින් සෘජුව ලබාගනී. CSV ගොනුවට දැනට තෝරා ඇති සෙවුම් ප්‍රතිඵල ඇතුළත් වේ.</p>
+    </section>
+  </section>
+</main>
+<footer><span>© 2027 · මාර්ගගත විභාග පද්ධතිය</span><span>ආරක්ෂිත විභාග සහ ප්‍රතිඵල කළමනාකරණය</span></footer>
+
+<div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="modal-card"><h2 id="confirmTitle">විභාගය භාරදීමට සූදානම්ද?</h2><p id="confirmText"></p><div class="modal-actions"><button id="cancelSubmit" class="secondary" type="button">නැවත පරීක්ෂා කරන්න</button><button id="confirmSubmit" class="primary" type="button">ඔව්, භාරදෙන්න</button></div></div></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+<script src="portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+node_modules/
+# Keep server-side code and the answer key out of the public GitHub Pages repository.
+supabase/functions/
